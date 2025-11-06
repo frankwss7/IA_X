@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
@@ -11,16 +10,18 @@ import bannerPromocional from './assets/banner_promocional.png'
 import LogoIAX from './assets/MarcaIA-XCromada.png' // Importar a nova logo
 import { ContactForm } from './components/ContactForm.jsx' // Importar o formulário de contato
 import DeliveryIA from './pages/DeliveryIA.jsx'
+import YasminAnalyst from './pages/YasminAnalyst.jsx'
 import './App.css'
 
 function HomePage() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-
   const handleWhatsAppClick = () => {
     const phoneNumber = '5585992756556'; // Número de telefone com código do país e DDD
     const message = encodeURIComponent('Quero transformar minha gestão com IA');
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
   };
+
+  const whatsappCTA = 'https://wa.me/5585992756556?text=Quero%20um%20diagn%C3%B3stico%20com%20a%20IA-X';
+  const emailCTA = 'mailto:iaxgestao@gmail.com?subject=Quero%20receber%20proposta%20IA-X';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -73,17 +74,25 @@ function HomePage() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
-                  Ver Nossos Produtos
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <Button 
-                  size="lg" 
-                  variant="outline" 
-                  className="border-blue-600 text-blue-600 hover:bg-blue-50"
-                  onClick={handleWhatsAppClick} // Adicionado onClick
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  asChild
                 >
-                  Falar com Especialista
+                  <a href={whatsappCTA} target="_blank" rel="noopener noreferrer">
+                    Solicitar diagnóstico
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </a>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-blue-600 text-blue-600 hover:bg-blue-50"
+                  asChild
+                >
+                  <a href={emailCTA}>
+                    Receber proposta
+                  </a>
                 </Button>
               </div>
             </div>
@@ -203,13 +212,13 @@ function HomePage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
-                title: "Implantação da Célula de I.A. para empresas",
-                description: "Crie e desenvolva todo setor de I.A na sua empresa",
-                color: "from-blue-500 to-blue-600",
-                link: "#"
+                title: "Yasmin Analyst",
+                description: "Diagnóstico executivo com dashboards inteligentes e alertas integrados.",
+                color: "from-blue-500 to-indigo-500",
+                link: "/yasmin-analyst"
               },
               {
-                title: "Pack Implantação Comercial", 
+                title: "Pack Implantação Comercial",
                 description: "Soluções de IA focadas em vendas e relacionamento",
                 color: "from-green-500 to-green-600",
                 link: "#"
@@ -226,19 +235,29 @@ function HomePage() {
                 color: "from-orange-500 to-orange-600",
                 link: "#"
               }
-            ].map((product, index) => (
-              <a href={product.link} key={index}>
+            ].map((product, index) => {
+              const card = (
                 <Card className="hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 h-full">
                   <CardHeader>
                     <div className={`w-12 h-12 bg-gradient-to-r ${product.color} rounded-lg mb-4`}></div>
-                  <CardTitle className="text-xl">{product.title}</CardTitle>
+                    <CardTitle className="text-xl">{product.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <CardDescription className="text-base">{product.description}</CardDescription>
                   </CardContent>
                 </Card>
-              </a>
-            ))}
+              )
+
+              return product.link.startsWith('/') ? (
+                <Link key={index} to={product.link} className="block h-full">
+                  {card}
+                </Link>
+              ) : (
+                <a key={index} href={product.link} className="block h-full">
+                  {card}
+                </a>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -363,6 +382,7 @@ function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/delivery-ia" element={<DeliveryIA />} />
+      <Route path="/yasmin-analyst" element={<YasminAnalyst />} />
     </Routes>
   )
 }
